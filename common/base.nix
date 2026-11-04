@@ -365,10 +365,10 @@ EOF
   };
 
   # Open ports in the firewall.
-  # Localsend, astro
-  networking.firewall.allowedTCPPorts = [ 4322 53317 ];
-  # astro, Localsend, wireguard
-  networking.firewall.allowedUDPPorts = [ 4322 53317 51820 ];
+  # Localsend, astro, tailscale
+  networking.firewall.allowedTCPPorts = [ 4322 53317 8644 9000 ];
+  # astro, Localsend, wireguard, tailscale
+  networking.firewall.allowedUDPPorts = [ 4322 53317 51820 8644 9001 ];
 
   sops.secrets.google_client_id = {
     sopsFile = ./secrets.yaml;
