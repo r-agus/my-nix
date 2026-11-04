@@ -1,4 +1,4 @@
-{ config, lib, ... }:
+{ config, lib, pkgs, ... }:
 
 {
   options.my.vpn.ipv4 = lib.mkOption {
@@ -7,6 +7,24 @@
   };
 
   config = {
+    networking.useNetworkd = true;
+
+    networking.networkmanager.dispatcherScripts = [
+      {
+        source = pkgs.writeShellScript "tailscale-udp-gro" ''
+          if [ "$1" = "wlp0s20f3" ] && [ "$2" = "up" ]; then
+            ${pkgs.ethtool}/bin/ethtool -K "$1" \
+              rx-udp-gro-forwarding on rx-gro-list off
+          fi
+        '';
+      }
+    ];
+
+    systemd.network.config.networkConfig = {
+      IPv4Forwarding = true;
+      IPv6Forwarding = true;
+    };
+
     sops.secrets.wg_private_key = {};
     sops.secrets.wg_endpoint = {
       sopsFile = ./secrets.yaml;
@@ -80,17 +98,17 @@
         [vpn]
         service-type=org.freedesktop.NetworkManager.openvpn
         remote=${config.sops.placeholder.ovpn_lab_remote_ip}:${config.sops.placeholder.ovpn_lab_remote_port}
-	remote-cert-tls=server
+        remote-cert-tls=server
         connection-type=password
         tls-cipher=TLS-ECDHE-RSA-WITH-AES-256-GCM-SHA384:TLS-ECDHE-ECDSA-WITH-AES-256-GCM-SHA384:TLS-DHE-RSA-WITH-AES-256-GCM-SHA384:TLS-DHE-RSA-WITH-AES-256-CBC-SHA256:TLS-DHE-RSA-WITH-AES-128-CBC-SHA256
         username=${config.sops.placeholder.ovpn_lab_user}
         challenge-response-flags=2
-	cipher=AES-256-CBC
-	dev=tun
-	proto-tcp=yes
-	remote-cert-tls=server
-	reneg-seconds=0
-	password-flags=0
+        cipher=AES-256-CBC
+        dev=tun
+        proto-tcp=yes
+        remote-cert-tls=server
+        reneg-seconds=0
+        password-flags=0
         ca=/etc/openvpn/ca.crt
 
         [vpn-secrets]
@@ -101,7 +119,7 @@
 
         [ipv6]
         addr-gen-mode=default
-	method=auto
+        method=auto
       '';
     };
 
