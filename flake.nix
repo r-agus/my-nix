@@ -53,10 +53,10 @@
 
     llm-agents.url = "github:numtide/llm-agents.nix";
 
-    hermes-agent.url = "github:NousResearch/hermes-agent";
+    # hermes-agent.url = "github:NousResearch/hermes-agent";
   };
 
-  outputs = { self, nixpkgs, sops-nix, home-manager, niri, spicetify-nix, llm-agents, hermes-agent, ... }@inputs: {
+  outputs = { self, nixpkgs, sops-nix, home-manager, niri, spicetify-nix, llm-agents, ... }@inputs: {
     nixosConfigurations = {
 
       # PC sobremesa
