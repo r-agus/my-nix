@@ -18,82 +18,82 @@
     {
       "id": "user",
       "enabled": true,
-      "w": 5,
+      "w": 10,
       "h": 1
     },
     {
       "id": "settings",
       "enabled": true,
-      "w": 1,
+      "w": 2,
       "h": 1,
       "small": true
     },
     {
       "id": "lock",
       "enabled": true,
-      "w": 1,
+      "w": 2,
       "h": 1,
       "small": true
     },
     {
       "id": "power",
       "enabled": true,
-      "w": 1,
+      "w": 2,
       "h": 1,
       "small": true
     },
     {
       "id": "volumeSlider",
       "enabled": true,
-      "w": 4,
+      "w": 8,
       "h": 1
     },
     {
       "id": "brightnessSlider",
       "enabled": true,
-      "w": 4,
+      "w": 8,
       "h": 1
     },
     {
       "id": "wifi",
       "enabled": true,
-      "w": 4,
+      "w": 8,
       "h": 1
     },
     {
       "id": "bluetooth",
       "enabled": true,
-      "w": 4,
+      "w": 8,
       "h": 1
     },
     {
       "id": "audioOutput",
       "enabled": true,
-      "w": 4,
+      "w": 8,
       "h": 1
     },
     {
       "id": "audioInput",
       "enabled": true,
-      "w": 4,
+      "w": 8,
       "h": 1
     },
     {
       "id": "nightMode",
       "enabled": true,
-      "w": 4,
+      "w": 8,
       "h": 1
     },
     {
       "id": "darkMode",
       "enabled": true,
-      "w": 4,
+      "w": 8,
       "h": 1
     },
     {
       "id": "builtin_vpn",
       "enabled": true,
-      "w": 4,
+      "w": 8,
       "h": 1
     },
     {
@@ -101,20 +101,20 @@
       "enabled": true,
       "instanceId": "mluulcadbszszoh2ynrr6lym9dal15",
       "mountPath": "/",
-      "w": 4,
+      "w": 8,
       "h": 1
     },
     {
       "id": "edit",
       "enabled": true,
-      "w": 1,
+      "w": 2,
       "h": 1,
       "small": true
     },
     {
       "id": "runningApps",
       "enabled": true,
-      "w": 4,
+      "w": 8,
       "h": 1,
       "small": true,
       "col": 0,
@@ -148,7 +148,15 @@
     },
     {
       "id": "settings",
-      "enabled": true
+      "enabled": false
+    },
+    {
+      "id": "wellbeing",
+      "enabled": false
+    },
+    {
+      "id": "notifications",
+      "enabled": false
     }
   ],
   "networkPreference": "wifi",
@@ -309,7 +317,10 @@
       "shadowCustomColor": "#7ce018",
       "clickThrough": false,
       "followInterfaceStyle": false,
-      "widgetFollowInterfaceStyle": false
+      "widgetFollowInterfaceStyle": false,
+      "island": false,
+      "dot": false,
+      "widgetPadding": 7
     }
   ],
   "builtInPluginSettings": {
@@ -318,12 +329,17 @@
     },
     "dms_clipboard_search": {
       "trigger": "cb"
+    },
+    "dms_qr_generator": {
+      "trigger": "qrg"
+    },
+    "dms_power": {
+      "trigger": "pw"
     }
   },
   "frameRounding": 6,
   "frameShowOnOverview": true,
   "configVersion": 42,
-  "radiusStrength": 47,
   "dockConfigs": [
     {
       "id": "dock",
@@ -339,13 +355,13 @@
       "taskbarAlign": "center",
       "widgetExpansion": "popout",
       "iconSize": 40,
-      "spacing": 4,
-      "itemSpacing": 4,
+      "spacing": 6,
+      "itemSpacing": 6,
       "margin": 0,
       "bottomGap": 0,
-      "transparency": 0.86,
+      "transparency": 1,
       "followInterfaceStyle": false,
-      "autoHide": true,
+      "autoHide": false,
       "smartAutoHide": false,
       "useOverlayLayer": false,
       "editOnRightClick": false,
@@ -399,5 +415,15 @@
   ],
   "dmsWindowsFloatingSeeded": [
     "niri"
-  ]
+  ],
+  "launcherEnterAction": "launch",
+  "launcherPluginVisibility": {
+    "dms_power": {
+      "allowWithoutTrigger": true
+    }
+  },
+  "density": "compact",
+  "interfaceStyle": "classic",
+  "radiusMode": "fixed",
+  "focusRingEnabled": true
 }

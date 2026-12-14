@@ -34,11 +34,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    niri = {
-      url = "github:sodiboo/niri-flake";
-      # inputs.nixpkgs.follows = "nixpkgs";
-    };
-
     spicetify-nix = {
       url = "github:Gerg-L/spicetify-nix";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -56,7 +51,7 @@
     # hermes-agent.url = "github:NousResearch/hermes-agent";
   };
 
-  outputs = { self, nixpkgs, sops-nix, home-manager, niri, spicetify-nix, llm-agents, ... }@inputs: {
+  outputs = { self, nixpkgs, sops-nix, home-manager, spicetify-nix, llm-agents, ... }@inputs: {
     nixosConfigurations = {
 
       # PC sobremesa
@@ -65,7 +60,6 @@
         specialArgs = { inherit inputs; };
         modules = [
           sops-nix.nixosModules.sops
-          inputs.niri.nixosModules.niri
           ./hosts/sobremesa/default.nix
 
           home-manager.nixosModules.home-manager
@@ -85,7 +79,6 @@
         specialArgs = { inherit inputs; };
         modules = [
           sops-nix.nixosModules.sops
-          inputs.niri.nixosModules.niri
           ./hosts/portatil/default.nix
 
           home-manager.nixosModules.home-manager

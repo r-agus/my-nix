@@ -194,7 +194,7 @@
   programs.yazi.enable = true;
   programs.nix-ld.enable = true;
 
-  programs.dms-shell = {
+  programs.dux-shell = {
     enable = true;
     package = inputs.dms.packages.${pkgs.stdenv.hostPlatform.system}.default;
 
@@ -230,7 +230,6 @@
 
   # Niri
   programs.niri.enable = true;
-  programs.niri.package = inputs.niri.packages.${pkgs.stdenv.hostPlatform.system}.niri-unstable;
 
   xdg.portal = {
     enable = true;
@@ -294,7 +293,7 @@
   services.flatpak.enable = true;
   services.udev.packages = [ pkgs.stlink pkgs.libiio ];
 
-  services.displayManager.dms-greeter = {
+  services.displayManager.dux-greeter = {
     enable = true;
     compositor.name = "niri";
   };

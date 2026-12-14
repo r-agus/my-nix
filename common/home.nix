@@ -196,7 +196,7 @@ in
       '';
 
       # shutdown
-      ExecStop = "/run/wrappers/bin/fusermount -u %h/Drive";
+      ExecStop = "/run/wrappers/bin/fusermount3 -u %h/Drive";
 
       Restart = "on-failure";
       RestartSec = "10s";
@@ -225,7 +225,7 @@ in
       '';
 
       # shutdown
-      ExecStop = "/run/wrappers/bin/fusermount -u %h/Nextcloud";
+      ExecStop = "/run/wrappers/bin/fusermount3 -u %h/Nextcloud";
 
       Restart = "on-failure";
       RestartSec = "10s";
