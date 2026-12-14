@@ -186,6 +186,8 @@
      ];
    };
 
+  users.extraGroups.vboxusers.members = [ "ruben" ];
+
   programs.zsh.enable = true;
   programs.dconf.enable = true;
   programs.firefox.enable = true;
@@ -200,14 +202,12 @@
       enable = true;
       restartIfChanged = true;
     };
-
-    enableSystemMonitoring = true;     # System monitoring widgets (dgop)
-    enableVPN = true;                  # VPN management widget
-    enableDynamicTheming = true;       # Wallpaper-based theming (matugen)
-    enableAudioWavelength = true;      # Audio visualizer (cava)
-    enableCalendarEvents = true;       # Calendar integration (khal)
-    enableClipboardPaste = true;       # Pasting from the clipboard history (wtype)
+    # The old enable* options (system monitoring, VPN, dynamic theming, cava,
+    # calendar, clipboard paste) were removed upstream: those features are now
+    # built in or detected at runtime.
   };
+
+  virtualisation.virtualbox.host.enable = true;
 
   nixpkgs.config.allowUnfree = true;
   nixpkgs.config.permittedInsecurePackages = [
